@@ -1,12 +1,13 @@
-FROM node:23-slim AS base
+FROM node:26-slim AS base
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+
 COPY . /app
 WORKDIR /app
 
-RUN pnpm install --prod --frozen-lockfile
-RUN pnpm run build
+RUN npm i -g pnpm \
+  pnpm install --prod --frozen-lockfile && \
+  pnpm run build
 
 ENV HOST=0.0.0.0
 ENV PORT=4321
