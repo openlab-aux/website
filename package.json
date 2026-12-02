@@ -11,9 +11,9 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/node": "^10.0.3",
-    "@astrojs/rss": "^4.0.17",
-    "@astrojs/svelte": "^8.0.3",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/svelte": "^9.1.6",
     "@astropub/md": "^1.0.0",
     "@aumetra/hackspace-status-svelte": "^0.0.5",
     "@directus/sdk": "^21.2.0",
@@ -29,7 +29,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.2.2",
     "@types/luxon": "^3.7.1",
-    "astro": "^6.0.8",
+    "astro": "^7.4.14",
     "astro-icon": "^1.1.5",
     "daisyui": "^5.5.19",
     "express": "^5.2.1",
