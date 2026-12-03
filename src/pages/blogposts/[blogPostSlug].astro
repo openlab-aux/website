@@ -20,16 +20,12 @@ function renderDate(iso: string, locale: string) {
 <Layout title="OpenLab Augsburg e.V. - Event">
   <div class="container m-auto mb-10">
     {
-      (
-        <img
-          src={blogPost.banner ?? fallbackImage.src}
-          class="max-h-[250px] w-full rounded-xl object-cover"
-        />
-      )
+      <img
+        src={blogPost.banner ?? fallbackImage.src}
+        class="max-h-[250px] w-full rounded-xl object-cover"
+      />
     }
-    <h1>
-      {blogPost.title}
-    </h1>
+    <h1>{blogPost.title}</h1>
 
     <div class="card bg-base-200 card-lg shadow-sm">
       <div class="card-body m-auto flex w-full flex-row justify-evenly">
