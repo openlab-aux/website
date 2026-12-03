@@ -3,7 +3,6 @@ import Layout from "../../layouts/Layout.astro";
 import { markdown } from "@astropub/md";
 
 import { DateTime } from "luxon";
-import { getRawEvents } from "../../util/directus";
 import { getEvents } from "../../util/event";
 
 const events = await getEvents();
@@ -21,12 +20,12 @@ const events = await getEvents();
 </Layout>
 
 <script>
-  import { Calendar, type CalendarOptions } from "@fullcalendar/core";
-  import dayGridPlugin from "@fullcalendar/daygrid";
-  import timeGridPlugin from "@fullcalendar/timegrid";
-  import interactionPlugin from "@fullcalendar/interaction";
-  import listPlugin from "@fullcalendar/list";
-  import deLocale from "@fullcalendar/core/locales/de";
+  import { Calendar, type CalendarOptions } from "fullcalendar";
+  import dayGridPlugin from "fullcalendar/daygrid";
+  import timeGridPlugin from "fullcalendar/timegrid";
+  import interactionPlugin from "fullcalendar/interaction";
+  import listPlugin from "fullcalendar/list";
+  import deLocale from "fullcalendar/locales/de";
   import iCalendarPlugin from "@fullcalendar/icalendar";
 
   import { DateTime } from "luxon";
