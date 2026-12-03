@@ -9,29 +9,56 @@ import logoSrc from "../assets/logo.png";
       <div class="flex flex-col items-center pt-5">
         <img src={logoSrc.src} width="250" />
 
-        <div class="flex gap-3">
-          <a href="/wo" class="btn btn-xl lg:btn-lg btn-primary">Vorbeikommen</a
+        <div class="flex gap-3 flex-wrap md:flex-nowrap">
+          <a
+            href="/wo"
+            class="btn btn-xl lg:btn-lg btn-primary w-full md:w-1/2"
           >
+            Vorbeikommen
+          </a>
           <a
             href="https://wiki.openlab-augsburg.de/de/Mitglieder/mitglied-werden"
-            class="btn btn-xl lg:btn-lg btn-soft"
+            class="btn btn-xl lg:btn-lg btn-soft w-full md:w-1/2"
           >
             Mitglied werden
           </a>
         </div>
-      </div>
 
+        <div class="flex gap-3 w-full pt-3">
+          <button
+            class="btn btn-xl lg:btn-lg btn-secondary w-full"
+            popovertarget="popover-spende"
+            style="anchor-name:--anchor-spende"
+          >
+            anderweitig unterstützen
+          </button>
+          <ul
+            class="dropdown menu w-52 rounded-box bg-base-100 shadow-sm text-lg w-auto"
+            popover
+            id="popover-spende"
+            style="position-anchor:--anchor-spende"
+          >
+            <li>
+              <a href="https://crm.openlab-augsburg.de/civicrm/contribute/transact?reset=1&id=6">
+                Einmalige Spende
+              </a>
+            </li>
+            <li>
+              <a href="https://crm.openlab-augsburg.de/civicrm/contribute/transact?reset=1&id=7">
+                Fördermitglied werden
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
       <div class="lg:max-w-1/2">
         <h2>Willkommen im OpenLab Augsburg!</h2>
-
         Hier treffen sich findige Köpfe, Technikbegeisterte und handwerklich
         Interessierte, um gemeinsam Projekte zu verwirklichen.
-
         <p>
           Unser Ziel ist es, eine Plattform für interkulturellen Austausch,
           selbstbestimmte Bildung und kreative Entfaltung zu schaffen.
         </p>
-
         Egal ob du etwas Neues lernen, dein Wissen teilen oder einfach etwas
         ausprobieren möchtest - bei uns bist du genau richtig!
       </div>
