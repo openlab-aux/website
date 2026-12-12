@@ -11,20 +11,22 @@ function mapDirectus(
     title: directusEvent.title,
     description: directusEvent.description,
     location: directusEvent.location,
-    start: directusEvent.starts_at.toMillis(),
     url: `http://${serverUrl}/events/${directusEvent.id}`,
     recurrenceRule:
       directusEvent.recurring?.replace(/^RRULE:/, "") ?? undefined,
     classification: directusEvent.public ? "PUBLIC" : "PRIVATE",
   };
 
+  const start = directusEvent.starts_at.toMillis();
+
   if (directusEvent.ends_at) {
     return {
-      end: directusEvent.ends_at.toMillis(),
       ...baseValue,
+      start,
+      end: directusEvent.ends_at.toMillis(),
     };
   } else {
-    return { duration: { days: 1 }, ...baseValue };
+    return { ...baseValue, start, duration: { days: 1 } };
   }
 }
 
