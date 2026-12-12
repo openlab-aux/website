@@ -1,11 +1,5 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { markdown } from "@astropub/md";
-
-import { DateTime } from "luxon";
-import { getEvents } from "../../util/event";
-
-const events = await getEvents();
 ---
 
 <Layout>
@@ -21,6 +15,7 @@ const events = await getEvents();
 
 <script>
   import { Calendar, type CalendarOptions } from "fullcalendar";
+  import themePlugin from "fullcalendar/themes/monarch";
   import dayGridPlugin from "fullcalendar/daygrid";
   import timeGridPlugin from "fullcalendar/timegrid";
   import interactionPlugin from "fullcalendar/interaction";
@@ -28,25 +23,58 @@ const events = await getEvents();
   import deLocale from "fullcalendar/locales/de";
   import iCalendarPlugin from "@fullcalendar/icalendar";
 
-  import { DateTime } from "luxon";
-  const element = document.getElementById("calendar")!;
+  import "fullcalendar/skeleton.css";
+  import "fullcalendar/themes/monarch/theme.css";
+  import "fullcalendar/themes/monarch/palettes/purple.css";
 
-  const events = await (await fetch("/calendar/index.json")).json();
+  type Plugin = NonNullable<CalendarOptions["plugins"]>[number];
+  type CalendarEvent = {
+    id: string | number;
+    title: string;
+    starts_at: string;
+    ends_at?: string | null;
+  };
+
+  const root = document.documentElement;
+
+  function syncColorScheme() {
+    const scheme = getComputedStyle(root).colorScheme.includes("dark")
+      ? "dark"
+      : "light";
+    root.dataset.colorScheme = scheme;
+  }
+
+  syncColorScheme();
+
+  new MutationObserver(syncColorScheme).observe(root, {
+    attributes: true,
+    attributeFilter: ["data-theme", "class"],
+  });
+
+  window
+    .matchMedia("(prefers-color-scheme: dark)")
+    .addEventListener("change", syncColorScheme);
+
+  const element = document.getElementById("calendar")!;
+  const events: CalendarEvent[] = await (
+    await fetch("/calendar/index.json")
+  ).json();
 
   const options: CalendarOptions = {
     initialView: window.innerWidth < 768 ? "listYear" : "dayGridMonth",
     plugins: [
+      themePlugin,
       dayGridPlugin,
       timeGridPlugin,
       interactionPlugin,
       listPlugin,
-      iCalendarPlugin,
+      iCalendarPlugin as unknown as Plugin,
     ],
-    events: events.map((e) => ({
-      id: e.id,
+    events: events.map((e: CalendarEvent) => ({
+      id: String(e.id),
       title: e.title,
       start: e.starts_at,
-      end: e.ends_at,
+      end: e.ends_at ?? undefined,
       url: `/events/${e.id}`,
     })),
     locale: "de",
@@ -61,13 +89,13 @@ const events = await getEvents();
       minute: "2-digit",
       hour12: false,
     },
-    buttonText: {
-      today: "Heute",
-      year: "Jahr",
-      month: "Monat",
-      week: "Woche",
-      day: "Tag",
-      list: "Liste",
+    buttons: {
+      today: { text: "Heute" },
+      dayGridYear: { text: "Jahr" },
+      dayGridMonth: { text: "Monat" },
+      timeGridWeek: { text: "Woche" },
+      timeGridDay: { text: "Tag" },
+      listYear: { text: "Liste" },
     },
     selectable: true,
     lazyFetching: true,
@@ -76,9 +104,9 @@ const events = await getEvents();
 
   const calendar = new Calendar(element, options);
   calendar.render();
+
   const mobileWidth = 768;
   window.addEventListener("resize", () => {
-    // Switch views based on screen size
     if (window.innerWidth < mobileWidth && calendar.view.type !== "listYear") {
       calendar.changeView("listYear");
     } else if (
@@ -89,17 +117,10 @@ const events = await getEvents();
     }
   });
 </script>
-
 <style is:global>
-  @reference "../../styles/global.css";
-
-  :root {
-    --fc-page-bg-color: var(--color-base-300);
-    --fc-list-event-hover-bg-color: var(--color-base-100);
-    --fc-border-color: var(--color-100);
-  }
-
-  .fc-toolbar {
-    @apply max-md:flex-col! max-md:gap-2!;
+  html[data-color-scheme] {
+    --fc-monarch-background: var(--color-base-100);
+    --fc-monarch-primary: var(--color-primary);
+    --fc-monarch-primary-foreground: var(--color-primary-content);
   }
 </style>
